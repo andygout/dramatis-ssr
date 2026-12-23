@@ -14,6 +14,7 @@ import {
 	ProductionsList,
 	WritingCredits
 } from '../../components/index.js';
+import formatYear from '../../lib/format-year.js';
 import { capitalise } from '../../lib/strings.js';
 
 const Material = (props) => {
@@ -49,7 +50,7 @@ const Material = (props) => {
 
 				{year && (
 					<InstanceFacet labelText="Year">
-						<Fragment>{year}</Fragment>
+						<Fragment>{formatYear(year)}</Fragment>
 					</InstanceFacet>
 				)}
 
