@@ -37,12 +37,10 @@
     "unit-test"
   ],
   "engines": {
-    "node": "26.1.0",
-    "npm": "11.14.1"
+    "node": "26.1.0"
   },
   "volta": {
-    "node": "26.1.0",
-    "npm": "11.14.1"
+    "node": "26.1.0"
   },
   "dependencies": {
     "accessible-autocomplete": "github:andygout/accessible-autocomplete#v2.0.1",
