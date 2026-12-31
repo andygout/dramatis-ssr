@@ -76,6 +76,7 @@ function initClearButton(instance) {
 		hideLoadingPane(instance);
 
 		clearButton.parentElement.removeChild(clearButton);
+		instance.autocompleteEl.classList.remove('autocomplete--has-clear');
 
 		// Clear the input
 		input.value = '';
@@ -108,8 +109,10 @@ function initClearButton(instance) {
 			if (!clearButtonOnPage) {
 				instance.autocompleteEl.appendChild(clearButton);
 			}
+			instance.autocompleteEl.classList.add('autocomplete--has-clear');
 		} else if (clearButtonOnPage) {
 			clearButton.parentElement.removeChild(clearButton);
+			instance.autocompleteEl.classList.remove('autocomplete--has-clear');
 		}
 	});
 }

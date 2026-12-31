@@ -10,6 +10,26 @@
 	grid-column: 1;
 }
 
+.autocomplete::before {
+	content: '';
+	display: block;
+	grid-row: 1;
+	grid-column: 1;
+	align-self: center;
+	justify-self: end;
+	width: 20px;
+	height: 20px;
+	margin-left: 10px;
+	margin-right: 10px;
+	background-color: var(--autocomplete-clear-icon-color);
+	mask: url('/assets/autocomplete-loupe-icon.svg') no-repeat center / contain;
+	pointer-events: none;
+}
+
+.autocomplete--has-clear::before {
+	visibility: hidden;
+}
+
 .autocomplete__visually-hidden {
 	position: absolute;
 	width: 2px;
@@ -30,10 +50,10 @@
 	align-self: center;
 	justify-self: end;
 	vertical-align: baseline;
-	width: 25px;
-	height: 25px;
-	margin-left: 2px;
-	margin-right: 2px;
+	width: 20px;
+	height: 20px;
+	margin-left: 10px;
+	margin-right: 10px;
 	padding: 0;
 	border: 0;
 	background-color: transparent;
@@ -48,7 +68,7 @@
 	width: 100%;
 	height: 100%;
 	background-color: currentColor;
-	mask: url('/assets/autocomplete-clear-icon.svg') no-repeat center / contain;
+	mask: url('/assets/autocomplete-clear-icon.svg') no-repeat center / 200%;
 }
 
 .autocomplete__clear:hover,
@@ -57,11 +77,16 @@
 }
 
 .autocomplete__input {
-	--clear-input-button-width: 25px;
+	--clear-input-button-width: 20px;
+	--clear-input-button-margin-left: 10px;
+	--clear-input-button-margin-right: 10px;
+	--input-offset-width: calc(
+		var(--clear-input-button-width) + var(--clear-input-button-margin-left) + var(--clear-input-button-margin-right)
+	);
 
 	width: 100%;
 	min-height: inherit;
-	padding: 0.5rem var(--clear-input-button-width) 0.5rem 12px;
+	padding: 0.5rem var(--input-offset-width) 0.5rem 12px;
 	box-sizing: border-box;
 	border: 1px;
 	border-radius: 6px;
